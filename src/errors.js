@@ -1,0 +1,31 @@
+class AppError extends Error {
+      constructor(message, statusCode) {
+            super(message);
+                this.statusCode = statusCode;
+                  }
+                  }
+
+                  class ValidationError extends AppError {
+                      constructor(message) {
+                            super(message, 400);
+                              }
+                              }
+
+                              class NotFoundError extends AppError {
+                                  constructor(message) {
+                                        super(message, 404);
+                                          }
+                                          }
+
+                                          class InsufficientStockError extends AppError {
+                                              constructor(message) {
+                                                    super(message, 400);
+                                                      }
+                                                      }
+
+                                                      module.exports = {
+                                                          AppError,
+                                                            ValidationError,
+                                                              NotFoundError,
+                                                                InsufficientStockError,
+                                                                };
