@@ -27,7 +27,7 @@ function recordCreditSale(customer, amount) {
     debugger;
 
     // INTENTIONAL BUG: balance is not increased.
-    customer.balance = customer.balance;
+    customer.balance += amount;
 
     return customer.balance;
 }

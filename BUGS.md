@@ -21,3 +21,25 @@ Sugar (quantity 5, minimum 5) now appears in the low-stock list.
 Rice (quantity 2, minimum 5) also appears.
 
 **Status:** Fixed and tested.
+
+## Bug 2: Customer credit balance
+
+**Problem:**
+The customer's balance did not increase after a credit sale.
+
+**Cause:**
+The balance was assigned to itself instead of adding the new purchase amount.
+
+**Fix:**
+Changed:
+customer.balance = customer.balance;
+
+To:
+customer.balance += amount;
+
+**Testing:**
+Previous balance: 4,500 FCFA.
+Credit purchase: 2,000 FCFA.
+New balance: 6,500 FCFA.
+
+**Status:** Fixed and tested.
