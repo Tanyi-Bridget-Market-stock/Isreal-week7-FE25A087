@@ -43,3 +43,24 @@ Credit purchase: 2,000 FCFA.
 New balance: 6,500 FCFA.
 
 **Status:** Fixed and tested.
+
+
+## Bug 3: Daily profit calculation
+
+**Problem:**
+The program calculated total sales instead of actual profit.
+
+**Cause:**
+It used the selling price without subtracting the buying cost.
+
+**Fix:**
+Changed the calculation to:
+
+profit += item.quantity * (item.unitPrice - item.unitCost);
+
+**Testing:**
+Sugar profit: 600 FCFA.
+Rice profit: 600 FCFA.
+Total profit: 1,200 FCFA.
+
+**Status:** Fixed and tested.

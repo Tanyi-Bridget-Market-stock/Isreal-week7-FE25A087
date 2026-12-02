@@ -45,7 +45,7 @@ function calculateDailyProfit(items) {
 
     for (const item of items) {
         // INTENTIONAL BUG: uses selling price.
-        profit += item.quantity * item.unitPrice;
+        profit += item.quantity * (item.unitPrice - item.unitCost);
     }
 
     return profit;
